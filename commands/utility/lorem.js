@@ -1,9 +1,10 @@
 /* 
 Command: /lorem
-Desc: Reads in lorem ipsum JSON and ouputs contained lorem ipsum text 
+Desc: Reads in lorem ipsum JSON and ouputs contained lorem ipsum text. 
 */
+
 import { SlashCommandBuilder } from 'discord.js';
-import fs from 'fs/promises';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -12,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fullPath = path.join(__dirname, '..', 'content', 'lorem_ipsum.json');
 
 // Reads in lorem ipsum text from JSON file
-const contents = await fs.readFile(fullPath, 'utf-8');
+const contents = fs.readFileSync(fullPath, 'utf-8');
 const text = JSON
 	.parse(contents)
 	.text;
