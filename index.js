@@ -43,10 +43,10 @@ client.on(Events.InteractionCreate, async interaction => {
 		// Handles any errors
 		console.error(err);
 		if ( interaction.replied || interaction.deferred ) {
-			await interaction.followUp({ content: "An error occurred while trying to run this command!", flags: MessageFlags.Ephemeral })
+			await interaction.followUp({ content: 'An error occurred while trying to run this command!', flags: MessageFlags.Ephemeral })
 		}
 		else {
-			await interaction.reply({ content: "An error occurred while trying to run this command!", flags: MessageFlags.Ephemeral })
+			await interaction.reply({ content: 'An error occurred while trying to run this command!', flags: MessageFlags.Ephemeral })
 		}
 	}
 });
