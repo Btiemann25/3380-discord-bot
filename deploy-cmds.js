@@ -1,5 +1,5 @@
 /* 
-Desc: Registers slash cmds against the Discord API
+Desc: Registers bot slash cmds against the Discord API.
 */
 
 import { REST, Routes } from 'discord.js';
@@ -8,6 +8,7 @@ dotenv.config();
 
 // Imports cmds
 import lorem from './commands/utility/lorem.js';
+import roll from './commands/utility/roll.js';
 
 // Sets env vars
 const TOKEN = process.env.API_TOKEN;
@@ -18,6 +19,7 @@ const commands = [];
 
 // Adds cmds
 commands.push(lorem.data.toJSON());
+commands.push(roll.data.toJSON());
 
 const rest = new REST({ version: '10' }).setToken(TOKEN);
 
