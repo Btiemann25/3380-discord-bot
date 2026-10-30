@@ -6,6 +6,7 @@ dotenv.config();
 // Imports cmds
 import lorem from './commands/utility/lorem.js';
 import roll from './commands/utility/roll.js';
+import die from './commands/utility/die.js';
 
 // Gets API token
 const TOKEN = process.env.API_TOKEN;
@@ -16,6 +17,7 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.commands = new Collection();
 client.commands.set(lorem.data.name, lorem);
 client.commands.set(roll.data.name, roll);
+client.commands.set(die.data.name, die);
 
 client.on(Events.ClientReady, readyClient => {
 	console.log(`Logged in as ${readyClient.user.tag}!`);

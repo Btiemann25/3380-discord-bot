@@ -9,6 +9,7 @@ dotenv.config();
 // Imports cmds
 import lorem from './commands/utility/lorem.js';
 import roll from './commands/utility/roll.js';
+import die from './commands/utility/die.js';
 
 // Sets env vars
 const TOKEN = process.env.API_TOKEN;
@@ -20,6 +21,7 @@ const commands = [];
 // Adds cmds
 commands.push(lorem.data.toJSON());
 commands.push(roll.data.toJSON());
+commands.push(die.data.toJSON());
 
 const rest = new REST({ version: '10' }).setToken(TOKEN);
 
