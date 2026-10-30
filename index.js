@@ -7,6 +7,7 @@ dotenv.config();
 import lorem from './commands/utility/lorem.js';
 import roll from './commands/utility/roll.js';
 import die from './commands/utility/die.js';
+import tictac from './commands/utility/tictactoe.js';
 
 // Gets API token
 const TOKEN = process.env.API_TOKEN;
@@ -18,6 +19,7 @@ client.commands = new Collection();
 client.commands.set(lorem.data.name, lorem);
 client.commands.set(roll.data.name, roll);
 client.commands.set(die.data.name, die);
+client.commands.set(tictac.data.name, tictac);
 
 client.on(Events.ClientReady, readyClient => {
 	console.log(`Logged in as ${readyClient.user.tag}!`);
@@ -25,9 +27,16 @@ client.on(Events.ClientReady, readyClient => {
 
 // Listens for cmd
 client.on(Events.InteractionCreate, async interaction => {
+
+	// TTT board button pressed -- handles button press
+	if (interaction.isButton()) {
+		await tictac.btnPressed(interaction);
+		return;
+	}
+
 	if (!interaction.isChatInputCommand()) return;
 
-  	const command = 
+	const command = 
 	interaction.client.commands.get(
 		interaction.commandName
 	);
