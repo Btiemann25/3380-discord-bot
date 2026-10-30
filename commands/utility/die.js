@@ -18,22 +18,20 @@ const cmd = {
 		
 		// Checks for valid user_id
 		if (interaction.user.id !== OWNER_ID) {
-			// Invalid ID -- sends error msg
-			await interaction.reply(`You don't have permission to use this command.`);
-		}
-		else {
-			try {
-			// Shuts down the bot process
-				await interaction.reply(`Killing the bot (softly with your song)`);
-				console.log('Shutting down bot');
-
-				process.exit(0);
-			} catch (err) {
-				console.error('An error occurred during shutdown');
-				process.exit(1);
-			}
+			// Invalid ID -- sends error msg and exits
+			return interaction.reply(`You don't have permission to use this command.`);
 		}
 		
+		try {
+			// Shuts down the bot process
+			await interaction.reply(`Killing the bot (softly with your song)`);
+			console.log('Shutting down bot');
+
+			process.exit(0);
+		} catch (err) {
+			console.error('An error occurred during shutdown');
+			process.exit(1);
+		}
 	} 
 }
 
