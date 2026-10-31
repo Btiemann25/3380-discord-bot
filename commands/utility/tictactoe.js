@@ -4,12 +4,43 @@ Desc: Lets user play a game of tic tac toe.
 */
 
 import { SlashCommandBuilder } from 'discord.js';
-import { board, getGameBoard, availableCells, games } from './tictac_setup.js';
+import { board, winLines, BoardSymbols, 
+		getGameBoard, availableCells, games, 
+		disableBoard } from './tictac_setup.js';
 
-const boardSymbols = Object.freeze({
-	X: 'X',
-	O: 'O'
-});
+// Helper function -- updates game board array to mark choice
+const updateBoard = (board, choice, boardSymbol) => {
+	return board.map((row) =>
+			row.map(cell => {
+				if (cell.id === String(choice)) {
+					// Marks user move
+					return {...cell, lbl: boardSymbol }
+				}
+				return cell;
+			})
+		);
+}
+
+// Helper function -- checks for winner
+const checkWinner = (board) => {
+	
+	// Iterates over all possible win combinations
+	for (const line of winLines) {
+		const [a, b, c] = line;
+
+		// Gets the cells for current combination
+		const cellA = board[a[0]][a[1]];
+		const cellB = board[b[0]][b[1]];
+		const cellC = board[c[0]][c[1]];
+
+		// Checks if the current cell labels match
+		if (cellA && cellA.lbl === cellB.lbl && cellB.lbl === cellC.lbl) {
+			// Winner -- returns true
+			return true;
+		}
+	}
+	return false;
+}
 
 // Creates tictactoe cmd
 const cmd = {
@@ -32,10 +63,13 @@ const cmd = {
 		const playerId = interaction.user.id;
 		const messageId = message.resource?.message?.id || response.id;
 
-		// Updates game state map
+		// Creates copy of available cells for new game
+		const currCells = new Set(availableCells);
+
+		// Inits game state map
 		games.set(messageId, {
 			board,
-			availableCells,
+			currCells,
 			message,
 			playerId
 		});
@@ -53,8 +87,8 @@ const cmd = {
 			return interaction.reply(`An error has occurred: Game not found.`);
 		}
 
-		const { board, availableCells, playerId } = game;
-
+		// Destructures game elements
+		const { board, currCells, playerId } = game;
 		const userId = interaction.user.id;
 
 		// Checks for valid userId
@@ -66,32 +100,60 @@ const cmd = {
 			});
 		}
 
-		// Gets chosen cell
+		// Gets user's move
 		const userChoice = parseInt(interaction.customId);
 
 		// Removes choice from available cells
-		availableCells.delete(userChoice);
+		currCells.delete(userChoice);
 
-		// Creates new board with marked choice
-		const newBoard = board.map((row) =>
-			row.map(item => {
-				if (item.id === String(userChoice)) {
-					return {...item, lbl: boardSymbols.X }
-				}
-				return item;
-			})
-		);
+		// Creates updated game board
+		let newBoard = updateBoard(board, userChoice, BoardSymbols.X);
+
+		// Checks if user won before allowing bot move
+		if (checkWinner(newBoard)) {
+			// User wins -- sends msg and disables game
+			await interaction.update({
+				content: `You (${BoardSymbols.X}) win!`,
+				components: disableBoard(newBoard)
+			});
+			return;	
+		}
+		
+		// Gets bot's move
+		const choiceIdx = Math.floor(Math.random() * currCells.size);
+		const botChoice = [...currCells][choiceIdx];
+
+		// Removes choice from available cells
+		currCells.delete(botChoice);
+
+		// Creates new board with bot's choice
+		newBoard = updateBoard(newBoard, botChoice, BoardSymbols.O);
+
+		// Checks again for bot win
+		if (checkWinner(newBoard)) {
+			// Bot wins -- sends msg and disables game
+			await interaction.update({
+				content: `Bot (${BoardSymbols.O}) wins!`,
+				components: disableBoard(newBoard)
+			});
+			return;	
+		}
+
+		// Gets display label of user choice
+		const labelMap = { 0: 'A', 1: 'B', 2: 'C' }
+		const labelRow = Math.floor(userChoice / 3) + 1;
+		const labelCol = userChoice % 3;
 
 		// Sends updated board to discord
 		const message = await interaction.update({
-			content: `You took ${userChoice}!`,
+			content: `You took ${labelMap[labelCol]}${labelRow}!`,
 			components: getGameBoard(newBoard)
 		});
 
-		// Saves game state
+		// Saves updated game state
 		games.set(messageId, {
 			board: newBoard,
-			availableCells,
+			currCells,
 			message,
 			playerId
 		});

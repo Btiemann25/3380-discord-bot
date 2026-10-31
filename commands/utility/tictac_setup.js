@@ -1,11 +1,11 @@
 /* 
-Desc: Provides a setup method and game state map for the tic tac toe game command.
+Desc: Provides the game elements, board setup and disable methods, and game state map for the tic tac toe game command.
 */
 
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
 
 // 2D array for tic tac toe board
-// Each inner array is a row, and each object is a column
+// Each inner array is a row, and each object is a cell
 // Each cell holds its id and label to display
 const board = [
 	[
@@ -25,14 +25,57 @@ const board = [
 	]
 ];
 
+/* Stores winning combinations
+   Every first element is the row
+   Every second element is the column */
+const winLines = [
+	// Rows
+	[[0, 0], [0, 1], [0, 2]],
+	[[1, 0], [1, 1], [1, 2]],
+	[[2, 0], [2, 1], [2, 2]],
+	// Columns
+	[[0, 0], [1, 0], [2, 0]],
+	[[0, 1], [1, 1], [2, 1]],
+	[[0, 2], [1, 2], [2, 2]],
+	// Diagonals
+	[[0, 0], [1, 1], [2, 2]],
+	[[0, 2], [1, 1], [2, 0]]
+];
+
 // Set to track available cells
 const availableCells = new Set(
 	[0, 1, 2, 3, 4, 5, 6, 7, 8]
 );
 
+// Tic Tac Toe symbols enum
+const BoardSymbols = Object.freeze({
+	X: 'X',
+	O: 'O'
+});
+
 // Creates tic tac toe board GUI
 // Used to update board as game progresses
 const getGameBoard = (board) => {
+	return board.map((row) => 
+		new ActionRowBuilder()
+			.addComponents(
+				row.map((cell) => {
+					const btn = new ButtonBuilder()
+						.setCustomId(cell.id)
+						.setLabel(cell.lbl)
+						.setStyle(ButtonStyle.Secondary)
+					if ( cell.lbl === BoardSymbols.X || cell.lbl === BoardSymbols.O ) {
+						// Marked cell -- disables btn
+						btn.setDisabled(true);
+					}
+					return btn;
+				})
+			)
+	);
+}
+
+// Disables game board
+const disableBoard = (board) => {
 	return board.map((row) => 
 		new ActionRowBuilder()
 			.addComponents(
@@ -41,6 +84,7 @@ const getGameBoard = (board) => {
 						.setCustomId(cell.id)
 						.setLabel(cell.lbl)
 						.setStyle(ButtonStyle.Secondary)
+						.setDisabled(true)
 				)
 			)
 	);
@@ -51,7 +95,10 @@ const games = new Map();
 
 export {
 	board,
+	winLines,
+	BoardSymbols,
 	getGameBoard,
+	disableBoard,
 	availableCells,
 	games
 }
