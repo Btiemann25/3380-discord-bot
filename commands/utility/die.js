@@ -1,26 +1,18 @@
 /* 
 Command: /die
-Desc: Shuts down discord bot IF server owner runs command
+Desc: Shuts down the discord bot process.
 */
 
 import { SlashCommandBuilder } from 'discord.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
-const OWNER_ID = process.env.USER_ID;
-
 // Creates die cmd
 const cmd = {
 	data: new SlashCommandBuilder()
 		.setName('die')
-		.setDescription('Shuts down the bot (You monster!'),
+		.setDescription('Shuts down the bot (You monster)!'),
 	async execute(interaction) {
-		
-		// Checks for valid user_id
-		if (interaction.user.id !== OWNER_ID) {
-			// Invalid ID -- sends error msg and exits
-			return interaction.reply(`You don't have permission to use this command.`);
-		}
 		
 		try {
 			// Shuts down the bot process

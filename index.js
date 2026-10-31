@@ -8,6 +8,7 @@ import lorem from './commands/utility/lorem.js';
 import roll from './commands/utility/roll.js';
 import die from './commands/utility/die.js';
 import tictac from './commands/utility/tictactoe.js';
+import help from './commands/utility/help.js';
 
 // Gets API token
 const TOKEN = process.env.API_TOKEN;
@@ -20,6 +21,7 @@ client.commands.set(lorem.data.name, lorem);
 client.commands.set(roll.data.name, roll);
 client.commands.set(die.data.name, die);
 client.commands.set(tictac.data.name, tictac);
+client.commands.set(help.data.name, help);
 
 client.on(Events.ClientReady, readyClient => {
 	console.log(`Logged in as ${readyClient.user.tag}!`);
