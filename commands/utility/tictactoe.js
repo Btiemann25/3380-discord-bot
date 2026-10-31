@@ -13,7 +13,7 @@ const updateBoard = (board, choice, boardSymbol) => {
 	return board.map((row) =>
 			row.map(cell => {
 				if (cell.id === String(choice)) {
-					// Marks user move
+					// Marks user or bot move
 					return {...cell, lbl: boardSymbol }
 				}
 				return cell;
@@ -66,7 +66,7 @@ const cmd = {
 		// Creates copy of available cells for new game
 		const currCells = new Set(availableCells);
 
-		// Inits game state map
+		// Inits game state
 		games.set(messageId, {
 			board,
 			currCells,
@@ -74,6 +74,7 @@ const cmd = {
 			playerId
 		});
 	},
+
 	// Handles button presses on the game board
 	async btnPressed(interaction) {
 
@@ -144,7 +145,7 @@ const cmd = {
 		const labelRow = Math.floor(userChoice / 3) + 1;
 		const labelCol = userChoice % 3;
 
-		// Sends updated board to discord
+		// Sends updated board 
 		const message = await interaction.update({
 			content: `You took ${labelMap[labelCol]}${labelRow}!`,
 			components: getGameBoard(newBoard)

@@ -3,5 +3,5 @@
 	"lorem": { "text": "/lorem: Sends message containing a sentence of lorem ipsum text." },
 	"roll": { "text": "/roll: Prompts the user for a choice of die, then generates and replies with the result of a random roll of that die." },
 	"die": { "text": "/die: Shuts down the program running the bot." },
-	"game": { "text": "/game: Starts up a game of Tic Tac Toe with the player." }
+	"game": { "text": "/game: Starts up a game of tic tac toe with the player." }
 }

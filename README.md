@@ -29,8 +29,8 @@ Slash commands the bot accepts:
 * `/lorem`: Replies with a sentence of lorem ipsum text.
 * `/roll`: Prompts the user for a choice of die, then generates and replies with the result of a random roll of that die.
 * `/die`: Shuts down the program running the bot.
-* `/game`: Starts up a game of Tic Tac Toe with the player.
+* `/game`: Starts up a game of tic tac toe with the player.
 
 ## AI Disclaimer
 
-I used Gemini to get feedback on my Tic Tac Toe design elements, and I asked it clarifying questions about the different data structures I used in the game's implementation.
+I used Gemini to get feedback on my tic tac toe design elements, and I asked it clarifying questions about the different data structures I used in the game's implementation.
